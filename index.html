@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calituban High School Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Calituban High School Portal</h1>
+    <p>Student · Teacher · Admin · Exam Records</p>
+  </header>
+
+  <main class="container">
+    <!-- HERO LANDING -->
+    <section id="hero-section" class="card hero-card">
+      <div class="hero-text">
+        <h2>Welcome to Calituban High School Portal</h2>
+        <p>Access student records, manage exams, and oversee accounts in one simple system.</p>
+        <button id="enter-portal-btn" class="btn-primary">Enter Portal</button>
+      </div>
+      <div class="hero-side">
+        <p><strong>Roles:</strong> Student · Teacher · Admin</p>
+        <p><strong>Admin Secret Code:</strong> (for authorized staff only)</p>
+      </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="card hidden">
+      <div class="tabs">
+        <button id="show-login" class="tab active">Login</button>
+        <button id="show-signup" class="tab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="form">
+        <h2>Login</h2>
+
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" required placeholder="user@example.com" />
+
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required placeholder="Your password" />
+
+        <button type="submit" class="btn-primary">Login</button>
+        <p class="form-message" id="login-message"></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="form hidden">
+        <h2>Create an Account</h2>
+
+        <label for="signup-name">Full Name</label>
+        <input id="signup-name" type="text" required placeholder="Your full name" />
+
+        <label for="signup-birthdate">Birthdate</label>
+        <input id="signup-birthdate" type="text" required placeholder="MM-DD-YYYY" />
+
+        <label for="signup-grade">Grade Level</label>
+        <input id="signup-grade" type="text" required placeholder="e.g. Grade 9" />
+
+        <label for="signup-section">Section / Advisory</label>
+        <input id="signup-section" type="text" required placeholder="e.g. 9-A, 10-B" />
+
+        <label for="signup-photo">Profile Photo URL</label>
+        <input id="signup-photo" type="url" placeholder="https://example.com/photo.jpg" />
+
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" required placeholder="user@example.com" />
+
+        <label for="signup-password">Password</label>
+        <input id="signup-password" type="password" required placeholder="Create a password" />
+
+        <label for="signup-role">Role</label>
+        <select id="signup-role" required>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <div id="admin-secret-wrapper" class="hidden">
+          <label for="admin-secret">Admin Secret Code</label>
+          <input id="admin-secret" type="password" placeholder="Enter admin secret code" />
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+        <p class="form-message" id="signup-message"></p>
+      </form>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard-section" class="card hidden">
+      <div class="dashboard-header">
+        <div class="user-info">
+          <div class="user-main">
+            <h2>Welcome, <span id="user-name"></span></h2>
+            <p>Email: <span id="user-email"></span></p>
+            <p>Role: <span id="user-role"></span></p>
+          </div>
+          <div class="user-photo-wrapper">
+            <img id="user-photo" alt="Profile photo" class="user-photo hidden" />
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-secondary">Logout</button>
+      </div>
+
+      <!-- Student Dashboard -->
+      <div id="student-dashboard" class="dashboard-role hidden">
+        <h3>Student Dashboard</h3>
+
+        <p><strong>Birthday:</strong> <span id="student-birthday"></span></p>
+        <p><strong>Grade Level:</strong> <span id="student-grade"></span></p>
+        <p><strong>Section:</strong> <span id="student-section"></span></p>
+        <p><strong>Average:</strong> <span id="student-average">N/A</span></p>
+
+        <div class="student-actions">
+          <button id="print-report-btn" class="btn-secondary">Print Report Card</button>
+        </div>
+
+        <h4>Your Exam Records</h4>
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Exam</th>
+              <th>Actual</th>
+              <th>Total</th>
+              <th>%</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="student-exam-body"></tbody>
+        </table>
+
+        <h4>Grade Graph</h4>
+        <div id="grade-graph" class="grade-graph"></div>
+      </div>
+
+      <!-- Teacher Dashboard -->
+      <div id="teacher-dashboard" class="dashboard-role hidden">
+        <h3>Teacher Dashboard</h3>
+
+        <label for="student-select">Select Student</label>
+        <select id="student-select"></select>
+
+        <div class="teacher-tools">
+          <p><strong>Student Average:</strong> <span id="teacher-student-average">N/A</span></p>
+          <button id="export-csv-btn" class="btn-secondary">Export CSV</button>
+        </div>
+
+        <h4>Selected Student Exam Records</h4>
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Exam</th>
+              <th>Actual</th>
+              <th>Total</th>
+              <th>%</th>
+              <th>Remarks</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-exam-body"></tbody>
+        </table>
+
+        <h4>Add New Exam Record</h4>
+        <form id="exam-form" class="form-inline">
+          <input id="exam-subject" type="text" placeholder="Subject" required />
+          <input id="exam-name" type="text" placeholder="Exam name" required />
+          <input id="exam-score" type="number" placeholder="Actual Score" required />
+          <input id="exam-total" type="number" placeholder="Total Score" required />
+          <button type="submit" class="btn-primary">Add Exam</button>
+        </form>
+        <p class="form-message" id="exam-message"></p>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="admin-dashboard" class="dashboard-role hidden">
+        <h3>Admin Dashboard · Manage Accounts</h3>
+
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Birthdate</th>
+              <th>Grade Level</th>
+              <th>Section</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-user-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Calituban High School Portal · Demo · HTML · CSS · JavaScript · localStorage</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
